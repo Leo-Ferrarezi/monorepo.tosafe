@@ -210,11 +210,12 @@ export default function Profile() {
           {/* Botão: Consultor IA */}
           <Pressable
             style={styles.aiButton}
-            onPress={() => console.log('Navegar para o chat do Consultor TôSafe')}
+            onPress={() => router.push('/(panel)/profile/chatbot')}
           >
             <Text style={styles.aiButtonText}>Consultor IA TôSafe</Text>
           </Pressable>
 
+        
           <Pressable style={styles.button} onPress={handleLogout}>
             <Text style={styles.buttonText}>Sair da minha conta</Text>
           </Pressable>

@@ -63,7 +63,7 @@ export default function Login() {
               />
             </View>
 
-            <Text style={{ color: colors.azulMedio }}>Esqueci minha senha</Text>
+            
 
             <Pressable
               style={[styles.button, loading && { opacity: 0.6 }]}

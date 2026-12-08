@@ -43,7 +43,6 @@ export async function signIn(email: string, password: string) {
   return token;
 }
 
-
 export async function getProfile() {
   if (!session.token) {
     throw new Error('Usuário não autenticado');
@@ -94,4 +93,32 @@ export async function updateProfile(payload: ProfileFinancesPayload) {
   }
 
   return data;
+}
+
+export interface ChatMessage {
+  role: 'user' | 'model';
+  text: string;
+}
+
+export async function askConsultant(messages: ChatMessage[]): Promise<string> {
+  if (!session.token) {
+    throw new Error('Usuário não autenticado');
+  }
+
+  const response = await fetch(`${API_URL}/usuarios/consultor`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.token}`,
+    },
+    body: JSON.stringify({ messages }),
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Erro ao conversar com o Consultor IA.');
+  }
+
+  return data.reply;
 }
