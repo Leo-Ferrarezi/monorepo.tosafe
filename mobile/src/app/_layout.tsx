@@ -20,6 +20,11 @@ return(
     name="(panel)/profile/page" 
     options={{ headerShown:false}} />
 
+    <Stack.Screen
+    name="(panel)/profile/chatbot" 
+    options={{ headerShown:false}} />
+
+
 
   </Stack>
 

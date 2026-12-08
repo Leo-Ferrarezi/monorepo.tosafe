@@ -3,6 +3,7 @@ import colors from '@/constants/colors';
 import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { signIn } from '@/libs/api';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -18,29 +19,13 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:3000/usuarios/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
-      });
+      // Usa o signIn do api.ts, que valida o login e já guarda o token em session.token
+      await signIn(email.trim(), password);
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        // Mostra 'Usuario não encontrado, sorry' ou 'senha errada, se atente' que vêm do seu Express
-        Alert.alert('Erro ao entrar', data.message || 'E-mail ou senha inválidos.');
-        return;
-      }
-
-      // Login aprovado (status 200) -> joga direto para a tela de profile
+      // Login aprovado -> joga direto para a tela de profile
       router.replace('/(panel)/profile/page');
-    } catch (error) {
-      Alert.alert('Erro de conexão', 'Não foi possível conectar ao servidor.');
+    } catch (error: any) {
+      Alert.alert('Erro ao entrar', error.message || 'E-mail ou senha inválidos.');
     } finally {
       setLoading(false);
     }
@@ -125,58 +110,39 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 16,
     paddingTop: 24,
     paddingLeft: 14,
-    paddingRight: 14, 
+    paddingRight: 14,
   },
-  label:{
-
+  label: {
     color: colors.azulEscuro,
     marginBottom: 6,
     fontWeight: '600',
-} ,
- input:{
-
+  },
+  input: {
     borderWidth: 1,
     borderRadius: 12,
     borderColor: colors.azulEscuro,
     marginBottom: 20,
     padding: 14,
-    
-} , 
-button:{
-
+  },
+  button: {
     backgroundColor: colors.laranja,
     padding: 14,
     borderRadius: 12,
     paddingLeft: 14,
     paddingRight: 14,
     alignSelf: 'center',
-    alignItems: "center",
+    alignItems: 'center',
     width: '70%',
-    marginTop : 25,
-    justifyContent: "center",
-} , 
-buttonText:{
+    marginTop: 25,
+    justifyContent: 'center',
+  },
+  buttonText: {
     color: colors.branco,
-    fontSize : 16,
-    fontWeight: "600",
-
-
-
-} ,
-link:{
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  link: {
     marginTop: 19,
     textAlign: 'center',
-    
-}
-
-
-
-
-
-    
-
-
-    
-
-
+  },
 });

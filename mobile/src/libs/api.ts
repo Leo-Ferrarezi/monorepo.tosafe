@@ -37,7 +37,61 @@ export async function signIn(email: string, password: string) {
     throw new Error(data?.message || 'Erro ao fazer login');
   }
 
-  // Como seu backend retorna res.status(200).json(token), 'data' já é a string do JWT
-  session = { token: data };
+  const token = typeof data === 'string' ? data : data?.token;
+  session = { token };
+  console.log('Token salvo na sessão:', session.token);
+  return token;
+}
+
+
+export async function getProfile() {
+  if (!session.token) {
+    throw new Error('Usuário não autenticado');
+  }
+
+  const response = await fetch(`${API_URL}/usuarios/perfil`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${session.token}`,
+    },
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Erro ao buscar perfil');
+  }
+
+  return data;
+}
+
+export interface ProfileFinancesPayload {
+  monthlyIncome: number;
+  streamingCost: number;
+  rentCost: number;
+  marketCost: number;
+  saveCash: number;
+}
+
+export async function updateProfile(payload: ProfileFinancesPayload) {
+  if (!session.token) {
+    throw new Error('Usuário não autenticado');
+  }
+
+  const response = await fetch(`${API_URL}/usuarios/perfil`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Erro ao salvar dados financeiros');
+  }
+
   return data;
 }
