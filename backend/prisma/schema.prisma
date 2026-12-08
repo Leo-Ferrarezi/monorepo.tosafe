@@ -21,6 +21,7 @@ model User {
   monthlyIncome Float? //RENDA TOTAL DO MES
   streamingCost Float? // GASTO STREAMING
   rentCost      Float? // ALUGUEL DE CASA CASO N , ENVIA 0 , CASO SIM ENVIA VALOR
+  marketCost    Float? // GASTO DE MERCADO
   saveCash      Float? // meta de economia
 
   createdAt DateTime @default(now())
