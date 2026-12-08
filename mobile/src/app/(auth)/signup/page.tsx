@@ -1,12 +1,75 @@
-import { View, Text, StyleSheet, TextInput, Pressable , Alert} from 'react-native';
+import { View, Text, StyleSheet, TextInput, Pressable , Alert,ScrollView} from 'react-native';
 import colors from '@/constants/colors';
-import { Link } from 'expo-router';
+import { Link,router } from 'expo-router';
+import {Ionicons} from '@expo/vector-icons'
+import { useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { API_URL } from '@/libs/api';
+
 
 export default function signup() {
+
+const [name,setName] = useState('');
+const [email,setEmail] = useState('');
+const [password,setPassword] = useState('');
+const [loading,setLoading] = useState(false);
+
+async function HandleSignUp() {
+  if(!name.trim() || !email.trim() || !password.trim()) {
+    Alert.alert('Preencha todos os campos') ;
+    return;
+  }
+    
+  setLoading(true)
+
+  try {
+    // ⚠️ Troque '/users' pelo caminho exato da rota de cadastro do seu backend Express
+    const response = await fetch('http://localhost:3000/usuarios/cadastro', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        password,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      Alert.alert('Erro', data.message || 'Não foi possível criar a conta.');
+      return;
+    }
+
+    Alert.alert('Sucesso', 'Conta criada com sucesso!');
+    router.replace('/'); // Redireciona de volta para a tela de login
+  } catch (error) {
+    Alert.alert('Erro', 'Não foi possível conectar ao servidor.');
+  } finally {
+    setLoading(false);
+  }
+}
+
+
+
+
   return (
-    <View style={styles.container}>
+     <SafeAreaView style={{flex:1,backgroundColor:colors.branco}}>
+
+      <ScrollView style={{flex:1,backgroundColor:colors.branco}}>
+            <View style={styles.container}>
       <View style={styles.header}>
+        <Pressable 
+        style={styles.backButton}
+        onPress={() => router.back()}
+        >
+          <Ionicons name= "arrow-back" size={24} color={colors.azulEscuro} />
+        </Pressable>
+       
         <Text style={styles.logoText}>Criar uma conta</Text>
+
       </View>
 
       
@@ -16,6 +79,8 @@ export default function signup() {
           <TextInput
             placeholder="Digite o seu nome completo..."
             style={styles.input}
+            value={name}
+            onChangeText={setName}
           />
         </View>
 
@@ -25,6 +90,8 @@ export default function signup() {
           <TextInput
             placeholder="Digite o seu email..."
             style={styles.input}
+            value={email}
+            onChangeText={setEmail}
           />
         </View>
 
@@ -35,6 +102,8 @@ export default function signup() {
             placeholder="Digite sua senha..."
             style={styles.input}
             secureTextEntry={true}
+            value={password}
+            onChangeText={setPassword}
           />
         </View>
 
@@ -43,7 +112,7 @@ export default function signup() {
 
 
         {/* Botão agora está DENTRO do form */}
-        <Pressable style={styles.button}>
+        <Pressable style={styles.button} onPress={HandleSignUp}>
           <Text style={styles.buttonText}>Cadatrar</Text>
 
         </Pressable>
@@ -70,6 +139,13 @@ export default function signup() {
          
       </View>
     </View>
+
+      </ScrollView>
+
+
+
+      </SafeAreaView>
+  
   );
 }
 
@@ -156,6 +232,16 @@ termoUso:{
     
 
     
+
+
+} ,
+backButton:{
+
+  backgroundColor: colors.branco,
+  alignSelf: 'flex-start',
+  padding: 8,
+  borderRadius: 9,
+  marginBottom: 8,
 
 
 }
