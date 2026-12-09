@@ -137,7 +137,6 @@ export default function Chatbot() {
           }
         />
 
-        {/* Barra de envio */}
         <View style={styles.inputBar}>
           <TextInput
             style={styles.textInput}
