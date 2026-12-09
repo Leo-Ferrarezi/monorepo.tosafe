@@ -24,7 +24,7 @@ async function HandleSignUp() {
 
   try {
     // ⚠️ Troque '/users' pelo caminho exato da rota de cadastro do seu backend Express
-    const response = await fetch('http://localhost:3000/usuarios/cadastro', {
+    const response = await fetch(`${API_URL}/usuarios/cadastro`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -90,6 +90,8 @@ async function HandleSignUp() {
           <TextInput
             placeholder="Digite o seu email..."
             style={styles.input}
+            autoCapitalize='none'
+            keyboardType='email-address'
             value={email}
             onChangeText={setEmail}
           />
@@ -113,7 +115,7 @@ async function HandleSignUp() {
 
         {/* Botão agora está DENTRO do form */}
         <Pressable style={styles.button} onPress={HandleSignUp}>
-          <Text style={styles.buttonText}>Cadatrar</Text>
+          <Text style={styles.buttonText}>Cadastrar</Text>
 
         </Pressable>
 
