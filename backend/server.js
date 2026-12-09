@@ -31,5 +31,7 @@ listar usuarios
 
 */
 
-app.listen(3000, () => console.log('servidor rodando leo ferra  😁 😁 😁'));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`servidor rodando leo ferra 😁 😁 😁 na porta ${PORT}`));
 
